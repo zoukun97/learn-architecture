@@ -1,6 +1,7 @@
 import { PrismaClient, type Book } from "../generated/prisma/index.js";
+import type { BookRepositoryInterface } from "./bookRepositoryInterface.ts";
 
-export class PrismaBookRepository {
+export class PrismaBookRepository implements BookRepositoryInterface {
   private prisma: PrismaClient;
 
   constructor() {

@@ -1,12 +1,9 @@
-import { PrismaBookRepository } from "../dataAccess/prismaBookRepository.ts";
+import type { BookRepositoryInterface } from "../dataAccess/bookRepositoryInterface.ts";
 import type { Book } from "../generated/prisma/index.js";
+import type { BookServiceInterface } from "./bookServiceInterface.ts";
 
-export class BookService {
-  private bookRepository: PrismaBookRepository;
-
-  constructor() {
-    this.bookRepository = new PrismaBookRepository();
-  }
+export class BookService implements BookServiceInterface {
+  constructor(private readonly bookRepository: BookRepositoryInterface) {}
 
   async add(title: string): Promise<Book> {
     return await this.bookRepository.create(title);

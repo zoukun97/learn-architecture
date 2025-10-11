@@ -1,12 +1,9 @@
 import type { Request, Response } from "express";
 import { BookService } from "../businessLogic/bookService.ts";
+import type { BookServiceInterface } from "../businessLogic/bookServiceInterface.ts";
 
 export class BookController {
-  private bookService: BookService;
-
-  constructor() {
-    this.bookService = new BookService();
-  }
+  constructor(private readonly bookService: BookServiceInterface) {}
 
   async add(req: Request, res: Response): Promise<void> {
     try {
