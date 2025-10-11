@@ -1,4 +1,4 @@
-import { PrismaBookRepository } from "../dataAccess/prismaBookRepository.js";
+import { PrismaBookRepository } from "../dataAccess/prismaBookRepository.ts";
 import type { Book } from "../generated/prisma/index.js";
 
 export class BookService {
